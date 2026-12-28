@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's Urs Special Day ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f8d9e6;
+  color: #a94f78;
+  font-family: Georgia, serif;
+  font-style: italic;
+  overflow-x: hidden;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  bottom: -30px;
+  color: #e9a2c0;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 30px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 18px;
+  position: relative;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: normal;
+}
+
+.btn {
+  background: #e96f9f;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font: italic 18px Georgia;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+.cake {
+  width: min(80vw, 320px);
+}
+
+.countdown {
+  font-size: 35px;
+}
+
+/* Envelope */
+
+.envelope {
+  width: 290px;
+  height: 180px;
+  position: relative;
+  cursor: pointer;
+  margin: 40px 0;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #f5a9c6;
+  border-radius: 8px;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  background: #f7bfd3;
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #ed91b4;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform .8s;
+}
+
+.seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 30px;
+  color: white;
+}
+
+.letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 8px;
+  height: 150px;
+  background: white;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .seal { opacity: 0; }
+
+.envelope.open .letter {
+  opacity: 1;
+  transform: translateY(-75px);
+}
+
+.letter-card {
+  background: #fff9fc;
+  width: 95%;
+  max-width: 450px;
+  padding: 28px;
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 18px;
+  box-shadow: 0 10px 25px #dba4bb55;
+}
+
+.letter-card h2 {
+  text-align: center;
+  font-weight: normal;
+}
+
+.music {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  border: 1px solid #eaa9c4;
+  background: #fff9fc;
+  color: #a94f78;
+  border-radius: 25px;
+  padding: 9px 13px;
+  font: italic 14px Georgia;
+}
+
+#puzzle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 330px;
+}
+
+#puzzle button {
+  background: #e96f9f;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 5px;
+  font-size: 20px;
+}
+
+#puzzle button:disabled {
+  opacity: .4;
+}
+
+input {
+  padding: 13px;
+  border: 1px solid #e9a2c0;
+  border-radius: 12px;
+  font-size: 16px;
+  text-align: center;
+  width: 90%;
+  max-width: 300px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<button class="music" id="musicBtn">♫ Music: Off</button>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="screen1">
+
+<h1>It's Urs Special Day ♡</h1>
+<p>A little surprise made just for you...</p>
+
+<svg class="cake" viewBox="0 0 340 300">
+  <ellipse cx="170" cy="266" rx="145" ry="19" fill="#e9a9c3"/>
+  <rect x="42" y="174" width="256" height="83" rx="18" fill="#f4a9c5"/>
+  <path d="M42 190 Q85 210 128 190 T214 190 T298 190 L298 218 Q255 235 212 218 T126 218 T42 218Z" fill="#fff1f7"/>
+  <rect x="70" y="112" width="200" height="73" rx="16" fill="#f8c5d9"/>
+  <path d="M70 128 Q111 145 152 128 T234 128 T270 128 L270 151 Q229 167 188 151 T106 151 T70 151Z" fill="#fff4f8"/>
+  <g fill="#fff8fb">
+    <circle cx="90" cy="165" r="5"/>
+    <circle cx="125" cy="165" r="5"/>
+    <circle cx="160" cy="165" r="5"/>
+    <circle cx="195" cy="165" r="5"/>
+    <circle cx="230" cy="165" r="5"/>
+  </g>
+  <rect x="164" y="64" width="12" height="54" rx="5" fill="white"/>
+  <path id="flame" d="M170 59 C151 43 167 28 170 18 C174 32 188 43 170 59Z" fill="#ffb34f"/>
+</svg>
+
+<div class="countdown" id="countdown">3</div>
+<p id="cakeHint">Make a wish, Eman! ♡</p>
+
+<button class="btn hidden" id="openSmile">
+Open for a Smile ♡
+</button>
+
+</section>
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="screen2">
+
+<h1>A little something for you ♡</h1>
+<p>A tiny envelope, with lots of love.</p>
+
+<div class="envelope" id="envelope">
+  <div class="env-back"></div>
+  <div class="letter">For Eman ♡</div>
+  <div class="env-front"></div>
+  <div class="flap"></div>
+  <div class="seal">♥</div>
+</div>
+
+<p id="envelopeHint">Tap the envelope to open it ♡</p>
+
+<button class="btn hidden" id="readLetter">
+Read Your Letter ♡
+</button>
+
+</section>
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="screen3">
+
+<div class="letter-card">
+<h2>A letter for Eman ♡</h2>
+<p>Hey Eman,</p>
+<p>This is the gift for U ♥️</p>
+<p>U mean alot to me and happy birthday 🎈🎂🎉</p>
+<p>Be happy and forget Ur past.</p>
+<p>I love you 💘💘💘💘</p>
+</div>
+
+<p>Made especially for you ♡</p>
+
+<button class="btn" onclick="showScreen(4)">
+A Little More ♡
+</button>
+
+</section>
+
+<!-- SCREEN 4: PUZZLE -->
+
+<section class="screen" id="screen4">
+
+<h1>One Little Puzzle ♡</h1>
+<p>A tiny message is waiting for you...</p>
+<p>Arrange the letters to reveal it!</p>
+
+<div id="puzzle">
+  <button onclick="pickLetter(this)">Y</button>
+  <button onclick="pickLetter(this)">O</button>
+  <button onclick="pickLetter(this)">I</button>
+  <button onclick="pickLetter(this)">U</button>
+  <button onclick="pickLetter(this)">L</button>
+  <button onclick="pickLetter(this)">O</button>
+  <button onclick="pickLetter(this)">V</button>
+  <button onclick="pickLetter(this)">E</button>
+</div>
+
+<p id="answer"></p>
+
+<div id="replyBox" class="hidden">
+  <p>Your answer? ♡</p>
+
+  <input id="loveReply"
+    type="text"
+    placeholder="Write your answer...">
+
+  <button class="btn" onclick="checkReply()">
+    Submit ♡
+  </button>
+
+  <p id="replyMessage"></p>
+</div>
+
+</section>
+
+<!-- SCREEN 5: FINAL SURPRISE -->
+
+<section class="screen" id="screen5">
+
+<h1>One Last Thing ♡</h1>
+
+<div class="letter-card">
+<h2>Happy Birthday, Eman! 🎀</h2>
+<p>May your life always be filled with happiness.</p>
+<p>Keep smiling and shining! ♡</p>
+<h2>Lots of Best Wishes 💗</h2>
+</div>
+
+<p>The End... or maybe just the beginning ♡</p>
+
+</section>
+
+<script>
+
+// Floating hearts
+
+const hearts = document.getElementById("hearts");
+
+for (let i = 0; i < 24; i++) {
+  const heart = document.createElement("span");
+  heart.className = "heart";
+  heart.textContent = "♡";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (9 + Math.random() * 12) + "s";
+  heart.style.animationDelay = (-Math.random() * 18) + "s";
+  hearts.appendChild(heart);
+}
+
+
+// Screen switching
+
+function showScreen(number) {
+  document.querySelectorAll(".screen").forEach((screen, index) => {
+    screen.classList.toggle("active", index === number - 1);
+  });
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+
+// Countdown
+
+let count = 3;
+
+const timer = setInterval(() => {
+
+  count--;
+
+  if (count > 0) {
+    document.getElementById("countdown").textContent = count;
+  } else {
+
+    clearInterval(timer);
+
+    document.getElementById("countdown").textContent = "Make a wish! ✨";
+    document.getElementById("flame").style.opacity = "0";
+    document.getElementById("cakeHint").textContent = "Your wish is on its way... ♡";
+
+    setTimeout(() => {
+      document.querySelector(".cake").style.display = "none";
+      document.getElementById("countdown").style.display = "none";
+      document.getElementById("cakeHint").style.display = "none";
+      document.getElementById("openSmile").classList.remove("hidden");
+    }, 1000);
+  }
+
+}, 1000);
+
+
+// Open for a Smile
+
+document.getElementById("openSmile").onclick = () => {
+  showScreen(2);
+};
+
+
+// Envelope
+
+const envelope = document.getElementById("envelope");
+
+function openEnvelope() {
+  envelope.classList.add("open");
+
+  document.getElementById("envelopeHint").textContent =
+    "A little note just for you ♡";
+
+  setTimeout(() => {
+    document.getElementById("readLetter").classList.remove("hidden");
+  }, 900);
+}
+
+envelope.onclick = openEnvelope;
+
+
+// Read letter
+
+document.getElementById("readLetter").onclick = () => {
+  showScreen(3);
+};
+
+
+// Background music
+
+let audioContext;
+let musicOn = false;
+let musicTimer;
+let noteIndex = 0;
+
+const notes = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 783.99, 698.46
+];
+
+function playNote() {
+  if (!audioContext || !musicOn) return;
+
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = notes[noteIndex++ % notes.length];
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.045, audioContext.currentTime + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 0.65);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.7);
+}
+
+document.getElementById("musicBtn").onclick = async () => {
+
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = new AudioCtx();
+  }
+
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
+  musicOn = !musicOn;
+
+  if (musicOn) {
+    playNote();
+    musicTimer = setInterval(playNote, 620);
+    document.getElementById("musicBtn").textContent = "♫ Music: On";
+  } else {
+    clearInterval(musicTimer);
+    document.getElementById("musicBtn").textContent = "♫ Music: Off";
+  }
+};
+
+
+// Puzzle
+
+let puzzleAnswer = "";
+
+function pickLetter(button) {
+
+  if (button.disabled) return;
+
+  puzzleAnswer += button.textContent;
+  button.disabled = true;
+
+  document.getElementById("answer").textContent = puzzleAnswer;
+
+  if (puzzleAnswer === "ILOVEYOU") {
+
+    document.getElementById("answer").textContent = "I LOVE YOU ♡";
+
+    document.getElementById("replyBox").classList.remove("hidden");
+  }
+}
+
+
+// Check reply
+
+function checkReply() {
+
+  const reply = document.getElementById("loveReply").value
+    .trim().toUpperCase().replace(/\s+/g, " ");
+
+  const message = document.getElementById("replyMessage");
+
+  if (reply === "I LOVE YOU TOO") {
+
+    message.textContent = "Awww! You got it right ♡";
+
+    if (!document.getElementById("nextButton")) {
+
+      let next = document.createElement("button");
+
+      next.id = "nextButton";
+      next.className = "btn";
+      next.textContent = "Next ♡";
+
+      next.onclick = () => showScreen(5);
+
+      document.getElementById("replyBox").appendChild(next);
+    }
+
+  } else {
+
+    message.textContent =
+      "Try again, there's a little surprise waiting! ♡";
+  }
+}
+
+</script>
+
+</body>
+</html>
